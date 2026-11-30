@@ -1,26 +1,49 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
+/*
+  M4N design tokens, taken from the current design (M4N Website_vShareable).
+  Change brand colors and type here only; every page reads from these.
+*/
+@theme {
+  /* Brand */
+  --color-brown: #312320; /* text, header, footer */
+  --color-brown-700: #4a3934; /* dividers and active nav on dark */
+  --color-brown-500: #5a4a46; /* secondary text, kickers */
+  --color-brown-400: #6b5b57; /* soft lines on dark */
+  --color-stone: #c9bfb8; /* muted text on dark */
+  --color-sand: #e6e4e1; /* light text on dark, chart tracks */
+  --color-line: #d9d5d1;
+  --color-line-soft: #eceae7;
+  --color-orange: #f4624b; /* primary action */
+  --color-lime: #bfe34f;
+  --color-magenta: #d723a7;
+  --color-yellow: #e2e900;
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
+  --font-sans: var(--font-poppins), Arial, sans-serif;
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+  --radius-control: 6px;
+  --container-site: 1280px;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: #fff;
+  color: var(--color-brown);
+  font-size: 16px;
+  line-height: 1.6;
+  font-variant-numeric: tabular-nums;
+}
+
+a {
+  color: inherit;
+}
+
+:focus-visible {
+  outline: 3px solid var(--color-orange);
+  outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition: none !important;
+  }
 }
