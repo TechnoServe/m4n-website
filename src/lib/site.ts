@@ -64,6 +64,11 @@ export const footerNav: { heading: string; links: SiteLink[] }[] = [
   },
   {
     heading: "Connect",
-    links: [external.linkedin, external.youtube, pages.contact],
+    links: [
+      external.linkedin,
+      external.youtube,
+      { href: "#newsletter", label: "Newsletter" },
+      pages.contact,
+    ],
   },
 ];

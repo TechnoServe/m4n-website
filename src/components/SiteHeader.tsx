@@ -4,6 +4,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
+import { ButtonLink } from "@/components/ui/Button";
 import { mainNav, pages } from "@/lib/site";
 
 function isActive(pathname: string, href: string) {
@@ -48,18 +49,17 @@ export function SiteHeader() {
         </nav>
 
         <div className="flex shrink-0 items-center gap-2.5">
-          <Link
+          <ButtonLink
             href={pages.signIn.href}
-            className="hidden min-h-11 items-center rounded-control border-2 border-white px-4 text-[15px] font-semibold whitespace-nowrap text-white no-underline hover:bg-white hover:text-brown sm:inline-flex"
+            variant="outlineLight"
+            size="sm"
+            className="max-sm:hidden"
           >
             {pages.signIn.label}
-          </Link>
-          <Link
-            href={pages.join.href}
-            className="inline-flex min-h-11 items-center rounded-control bg-orange px-[18px] text-[15px] font-semibold whitespace-nowrap text-brown no-underline hover:bg-white"
-          >
+          </ButtonLink>
+          <ButtonLink href={pages.join.href} variant="primaryOnDark" size="sm">
             {pages.join.label}
-          </Link>
+          </ButtonLink>
           <button
             type="button"
             className="inline-flex min-h-11 min-w-11 items-center justify-center rounded-control hover:bg-brown-700 min-[1100px]:hidden"
