@@ -5,9 +5,9 @@ import { joinSteps } from "@/lib/content";
 import { pages } from "@/lib/site";
 
 // "How joining works": 3 steps. Used on Home and Membership.
-export function JoinSteps() {
+export function JoinSteps({ ruleTop = false }: { ruleTop?: boolean }) {
   return (
-    <Section>
+    <Section ruleTop={ruleTop}>
       <SectionHeading className="mb-8">How joining works</SectionHeading>
 
       <ol className="grid border-t border-line md:grid-cols-3">

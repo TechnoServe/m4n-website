@@ -3,12 +3,13 @@ import { foodColors, results, type Food } from "@/lib/results";
 
 const FOODS: Food[] = ["flour", "oil", "rice", "sugar"];
 
-// Layout of the SVG (viewBox units; it scales to its container)
-const W = 560;
+// Layout of the SVG (viewBox units; it scales to its container).
+// Phones get a narrower viewBox so labels stay readable instead of shrinking with the chart.
+const WIDE = 560;
+const NARROW = 320;
 const ROW_H = 34;
 const PAD_L = 96;
 const PAD_R = 56;
-const INNER = W - PAD_L - PAD_R;
 
 type Row = { name: string; parts: { key: string; value: number; color: string }[]; total: number };
 
@@ -74,11 +75,28 @@ type Props = { mode: ChartMode; food: Food | "all"; title: string };
 // Horizontal bar chart for the Impact story.
 export function ImpactChart({ mode, food, title }: Props) {
   const rows = buildRows(mode, food);
+  return (
+    <>
+      <Bars rows={rows} mode={mode} title={title} W={WIDE} className="max-sm:hidden" />
+      <Bars rows={rows} mode={mode} title={title} W={NARROW} className="sm:hidden" />
+    </>
+  );
+}
+
+type BarsProps = { rows: Row[]; mode: ChartMode; title: string; W: number; className: string };
+
+function Bars({ rows, mode, title, W, className }: BarsProps) {
+  const INNER = W - PAD_L - PAD_R;
   const max = mode === "quality" ? 100 : (rows[0]?.total ?? 1);
   const H = rows.length * ROW_H + 8;
 
   return (
-    <svg viewBox={`0 0 ${W} ${H}`} role="img" aria-label={title} className="block h-auto w-full">
+    <svg
+      viewBox={`0 0 ${W} ${H}`}
+      role="img"
+      aria-label={title}
+      className={`block h-auto w-full ${className}`}
+    >
       {rows.map((r, i) => {
         const y = i * ROW_H + 4;
         let x = PAD_L;
