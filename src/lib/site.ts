@@ -32,6 +32,8 @@ export const mainNav: SiteLink[] = [
 // External links: confirm these addresses before launch
 export const external = {
   knowledgeHub: { href: "#", label: "Knowledge Hub", pending: true },
+  privacyPolicy: { href: "#", label: "privacy policy", pending: true },
+  forgotPassword: { href: "#", label: "Forgot password?", pending: true }, // row 42 (sign-in)
   kmfi: { href: "https://kmfi-ke.org/", label: "KMFI Kenya", external: true },
   mfi: { href: "https://mfi-ng.org/", label: "MFI Nigeria", external: true },
   linkedin: {
@@ -45,6 +47,12 @@ export const external = {
     external: true,
   },
 } satisfies Record<string, SiteLink>;
+
+// Email addresses shown on the site: confirm before launch (the design uses two domains).
+export const emails = {
+  general: "contact@millersfornutrition.com",
+  partnerships: "partners@millersfornutrition.org",
+};
 
 export const footerNav: { heading: string; links: SiteLink[] }[] = [
   {

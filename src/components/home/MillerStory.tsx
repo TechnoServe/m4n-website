@@ -36,12 +36,12 @@ export function MillerStory() {
                 “{story.quote}”
               </blockquote>
             </div>
-            <figcaption className="grid grid-cols-[1fr_auto] items-end gap-6 border-t border-line pt-5">
+            <figcaption className="flex flex-wrap items-end justify-between gap-x-6 gap-y-4 border-t border-line pt-5">
               <div>
                 <div className="font-bold">{story.name}</div>
                 <div className="text-sm text-brown-500">{story.company}</div>
               </div>
-              <div className="text-right">
+              <div className="sm:text-right">
                 <div className="text-[40px] leading-none font-bold tracking-[-2px] text-orange">
                   {story.figure}
                 </div>
