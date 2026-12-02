@@ -513,3 +513,52 @@ export const ecosystemTotal = Object.values(ecosystemByCountry).reduce(
   (n, list) => n + list.length,
   0,
 );
+
+// What each Strategic Fortification Partner brings (shown under the name)
+export const strategicPartnerRoles: Record<string, string> = {
+  BASF: "Premix and micronutrient supply",
+  Bühler: "Milling equipment and training",
+  "dsm-firmenich": "Vitamins and nutrition science",
+  Hexagon: "Premix manufacturing",
+  IFC: "Development finance",
+  Mühlenchemie: "Flour treatment and fortification, with SternVitamin",
+  Piramal: "Micronutrient premix",
+  Sanku: "Small-scale mill dosing technology",
+};
+
+// Partner types grouped for display, with their dot colours on the dark band
+export const partnerTypeLabels: Record<PartnerType, string> = {
+  Government: "Government and regulators",
+  Industry: "Industry associations",
+  Development: "Development agencies and funders",
+  Academic: "Research and laboratories",
+  Lab: "Research and laboratories",
+  NGO: "Civil society, private and other",
+  Private: "Civil society, private and other",
+  Consultants: "Civil society, private and other",
+  Other: "Civil society, private and other",
+};
+
+export const partnerTypeColors: Record<PartnerType, string> = {
+  Government: "#F4624B",
+  Industry: "#BFE34F",
+  Development: "#D723A7",
+  Academic: "#FFFFFF",
+  Lab: "#FFFFFF",
+  NGO: "#C9BFB8",
+  Private: "#C9BFB8",
+  Consultants: "#C9BFB8",
+  Other: "#C9BFB8",
+};
+
+// Partners in one country, grouped by type label, largest group first
+export function partnerGroups(country: string) {
+  const groups = new Map<string, { label: string; color: string; names: string[] }>();
+  for (const p of ecosystemByCountry[country] ?? []) {
+    const label = partnerTypeLabels[p.type];
+    const g = groups.get(label) ?? { label, color: partnerTypeColors[p.type], names: [] };
+    g.names.push(p.name);
+    groups.set(label, g);
+  }
+  return [...groups.values()].sort((a, b) => b.names.length - a.names.length);
+}
