@@ -42,3 +42,6 @@ next-env.d.ts
 
 # design reference (decoded copy of the design artifact, local only)
 /design-reference/
+
+# Claude Code project notes (local only)
+/CLAUDE.md

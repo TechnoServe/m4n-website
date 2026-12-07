@@ -9,7 +9,7 @@ const CURRENT_LEVEL = 2; // index into LEVELS: Practitioner
 // The dashboard card is a picture of the product, not live data.
 export function ProfilePreview() {
   return (
-    <Section spacing="md" containerClassName="grid items-center gap-12 md:grid-cols-2">
+    <Section spacing="md" containerClassName="grid items-center gap-12 lg:grid-cols-2">
       <div>
         <Kicker>Your miller profile</Kicker>
         <SectionHeading className="mb-7 text-pretty">

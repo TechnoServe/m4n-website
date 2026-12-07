@@ -41,7 +41,7 @@ export function MillerStory() {
                 <div className="font-bold">{story.name}</div>
                 <div className="text-sm text-brown-500">{story.company}</div>
               </div>
-              <div className="sm:text-right">
+              <div className="sm:ml-auto sm:text-right">
                 <div className="text-[40px] leading-none font-bold tracking-[-2px] text-orange">
                   {story.figure}
                 </div>

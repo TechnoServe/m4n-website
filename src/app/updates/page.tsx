@@ -12,6 +12,7 @@ export const metadata: Metadata = { title: "Updates" };
 const jumpLink =
   "flex items-baseline justify-between gap-3 py-5 text-brown no-underline border-line";
 const jumpLinkRule = "max-md:border-b md:border-r";
+const jumpCount = "text-sm font-semibold whitespace-nowrap text-brown-500";
 
 export default function UpdatesPage() {
   return (
@@ -25,17 +26,17 @@ export default function UpdatesPage() {
           <nav aria-label="On this page" className="grid border-t border-line md:grid-cols-3">
             <a href="#news" className={`${jumpLink} ${jumpLinkRule} md:pr-6`}>
               <span className="text-xl font-bold">News and stories</span>
-              <span className="text-sm font-semibold text-brown-500">{articles.length} stories</span>
+              <span className={jumpCount}>{articles.length} stories</span>
             </a>
             <a href="#events" className={`${jumpLink} ${jumpLinkRule} md:px-6`}>
               <span className="text-xl font-bold">Events</span>
-              <span className="text-sm font-semibold text-brown-500">
+              <span className={jumpCount}>
                 <UpcomingEventCount />
               </span>
             </a>
             <a href="#documents" className={`${jumpLink} md:pl-6`}>
               <span className="text-xl font-bold">Resource library</span>
-              <span className="text-sm font-semibold text-brown-500">
+              <span className={jumpCount}>
                 {resources.length} resources
               </span>
             </a>

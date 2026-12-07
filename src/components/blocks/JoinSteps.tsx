@@ -14,15 +14,19 @@ export function JoinSteps({ ruleTop = false }: { ruleTop?: boolean }) {
         {joinSteps.map((step, i) => (
           <li
             key={step.n}
-            className={`border-b border-line py-7 md:pr-7 ${
+            // Subgrid lines up the titles across the three steps when a step label wraps.
+            // The p's mb-7 stays inside the label row, so the spacing matches the design.
+            className={`border-b border-line py-7 md:row-span-2 md:grid md:grid-rows-subgrid md:pr-7 ${
               i < joinSteps.length - 1 ? "md:border-r" : ""
             } ${i > 0 ? "md:pl-7" : ""}`}
           >
             <p className="mb-7 text-[15px] font-semibold text-brown-500">
               Step {step.n} · {step.time}
             </p>
-            <h3 className="mb-2 text-[22px] font-bold tracking-[-.3px] text-black">{step.title}</h3>
-            <p className="leading-[1.55]">{step.text}</p>
+            <div>
+              <h3 className="mb-2 text-[22px] font-bold tracking-[-.3px] text-black">{step.title}</h3>
+              <p className="leading-[1.55]">{step.text}</p>
+            </div>
           </li>
         ))}
       </ol>
