@@ -6,7 +6,7 @@ import { testimonials } from "@/lib/membership";
 // Three member quotes with photos.
 export function MemberVoices() {
   return (
-    <section className="pb-[88px]">
+    <section className="pb-[88px]" data-reveal="">
       <Container>
         <SectionHeading className="mb-8">Members on what changed</SectionHeading>
         <ul className="grid border-t border-line md:grid-cols-3">

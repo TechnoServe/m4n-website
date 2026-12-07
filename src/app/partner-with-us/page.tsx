@@ -37,7 +37,7 @@ export default function PartnerWithUsPage() {
         text="Strategic Fortification Partners bring premix, equipment, testing, finance or nutrition science to member mills. In return they reach qualified buyers through country teams who already know each mill."
       />
 
-      <Section spacing="md">
+      <Section spacing="md" reveal>
         <SectionHeading className="mb-8">Why companies partner with M4N</SectionHeading>
         <ol className="border-t border-line">
           {partnerWhy.map((w, i) => (
@@ -55,7 +55,7 @@ export default function PartnerWithUsPage() {
         </ol>
       </Section>
 
-      <Section dark spacing="md" containerClassName="grid items-start gap-x-16 gap-y-8 md:grid-cols-2">
+      <Section dark spacing="md" reveal containerClassName="grid items-start gap-x-16 gap-y-8 md:grid-cols-2">
         <div>
           <SectionHeading className="mb-4 text-white">
             What a Strategic Fortification Partner commits

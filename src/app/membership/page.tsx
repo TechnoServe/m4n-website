@@ -35,7 +35,7 @@ export default function MembershipPage() {
         }
       />
 
-      <Section spacing="md">
+      <Section spacing="md" reveal>
         <SectionHeading className="mb-8">What members get</SectionHeading>
         <NumberedCells items={benefits} />
       </Section>

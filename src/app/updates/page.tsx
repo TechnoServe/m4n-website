@@ -44,7 +44,7 @@ export default function UpdatesPage() {
         </Container>
       </section>
 
-      <Section id="news" spacing="md" className="scroll-mt-20">
+      <Section id="news" spacing="md" className="scroll-mt-20" reveal>
         <NewsList />
       </Section>
 
@@ -52,7 +52,7 @@ export default function UpdatesPage() {
         <EventsCalendar />
       </Section>
 
-      <Section id="documents" spacing="md" className="scroll-mt-20">
+      <Section id="documents" spacing="md" className="scroll-mt-20" reveal>
         <ResourceLibrary />
       </Section>
     </>

@@ -58,6 +58,20 @@
   }
 }
 
+/* Fade-in on scroll, see src/components/RevealOnScroll.tsx. Off for visitors who prefer reduced motion. */
+@media (prefers-reduced-motion: no-preference) {
+  [data-js] [data-reveal] {
+    transition:
+      opacity 0.5s ease,
+      transform 0.5s ease;
+  }
+
+  [data-js] [data-reveal]:not([data-shown]) {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   * {
     transition: none !important;

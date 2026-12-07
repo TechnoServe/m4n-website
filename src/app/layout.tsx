@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Poppins } from "next/font/google";
 import { NewsletterBand } from "@/components/blocks/NewsletterBand";
+import { RevealOnScroll } from "@/components/RevealOnScroll";
 import { SiteFooter } from "@/components/SiteFooter";
 import { SiteHeader } from "@/components/SiteHeader";
 import "./globals.css";
@@ -40,6 +41,7 @@ export default function RootLayout({
         </main>
         <NewsletterBand />
         <SiteFooter />
+        <RevealOnScroll />
       </body>
     </html>
   );

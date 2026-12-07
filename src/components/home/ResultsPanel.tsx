@@ -24,7 +24,7 @@ export function ResultsPanel() {
   );
 
   return (
-    <section className="pt-[72px]">
+    <section className="pt-[72px]" data-reveal="">
       <Container>
         <div className="mb-6 flex flex-wrap items-end justify-between gap-x-8 gap-y-4">
           <SectionHeading>Results at a glance</SectionHeading>

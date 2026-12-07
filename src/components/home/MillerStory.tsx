@@ -17,7 +17,7 @@ const story = {
 
 export function MillerStory() {
   return (
-    <section className="pt-24">
+    <section className="pt-24" data-reveal="">
       <Container>
         <figure className="grid border border-line md:grid-cols-2">
           <div className="relative min-h-[360px]">

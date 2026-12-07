@@ -43,7 +43,7 @@ export default function AboutPage() {
         imageAlt="A boy eating chapati made with fortified flour"
       />
 
-      <Section spacing="md" containerClassName="grid items-start gap-x-16 gap-y-8 md:grid-cols-2">
+      <Section spacing="md" reveal containerClassName="grid items-start gap-x-16 gap-y-8 md:grid-cols-2">
         <SectionHeading className="text-pretty">Why fortification, and why mills</SectionHeading>
         <div className="flex flex-col gap-[18px] text-[17px]">
           <p>
@@ -64,12 +64,12 @@ export default function AboutPage() {
         </div>
       </Section>
 
-      <Section dark spacing="md">
+      <Section dark spacing="md" reveal>
         <SectionHeading className="mb-8 text-white">How the coalition works</SectionHeading>
         <NumberedCells items={roles} dark />
       </Section>
 
-      <Section spacing="md">
+      <Section spacing="md" reveal>
         <div className="mb-8 grid items-end gap-x-12 gap-y-6 md:grid-cols-2">
           <SectionHeading>Where it works</SectionHeading>
           <p className="max-w-[34em] leading-[1.55]">
@@ -83,6 +83,7 @@ export default function AboutPage() {
       <Section
         spacing="md"
         ruleTop
+        reveal
         containerClassName="grid items-end gap-x-16 gap-y-8 md:grid-cols-[1.3fr_1fr]"
       >
         <h2 className="text-[clamp(34px,5vw,68px)] leading-[.98] font-bold tracking-[-2.5px] text-pretty text-black">
