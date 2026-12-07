@@ -79,3 +79,10 @@ export const partnerCommitments = [
   "Participation in the Strategic Fortification Partner collective calls",
   "Fair commercial terms for member mills, including small and medium-sized ones",
 ];
+
+// Page shown for an address that does not exist (src/app/not-found.tsx).
+export const notFoundText = {
+  kicker: "Page not found",
+  title: "This page does not exist",
+  text: "The address may be mistyped, or the page may have moved when the Millers for Nutrition website was rebuilt.",
+};

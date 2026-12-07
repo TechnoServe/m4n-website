@@ -8,18 +8,70 @@ export type SiteLink = {
   pending?: boolean; // address not yet available; shown as plain text until added
 };
 
+export type SitePage = SiteLink & {
+  description: string; // shown under the title in search results and link previews (about 150 characters)
+};
+
 export const pages = {
-  home: { href: "/", label: "Home" },
-  impact: { href: "/impact", label: "Impact" },
-  membership: { href: "/membership", label: "Membership" },
-  partners: { href: "/partners", label: "Partners" },
-  updates: { href: "/updates", label: "Updates" },
-  about: { href: "/about", label: "About" },
-  join: { href: "/join", label: "Join M4N" },
-  signIn: { href: "/sign-in", label: "Sign in" },
-  partnerWithUs: { href: "/partner-with-us", label: "Partner with us" },
-  contact: { href: "/contact", label: "Contact" },
-} satisfies Record<string, SiteLink>;
+  home: {
+    href: "/",
+    label: "Home",
+    description:
+      "A coalition of mills that add vitamins and minerals to everyday staple foods. Free testing, expert help and recognition for mills in 8 countries.",
+  },
+  impact: {
+    href: "/impact",
+    label: "Impact",
+    description:
+      "How many people member mills reach with fortified food, by country and food, and how the coalition estimates reach.",
+  },
+  membership: {
+    href: "/membership",
+    label: "Membership",
+    description:
+      "Testing, expert help and recognition for your mill at no cost. Most mills qualify for Free Access straight away and move up as quality improves.",
+  },
+  partners: {
+    href: "/partners",
+    label: "Partners",
+    description:
+      "Governments, industry associations, laboratories and suppliers in 8 countries that work with Millers for Nutrition around the mill.",
+  },
+  updates: {
+    href: "/updates",
+    label: "Updates",
+    description:
+      "News, case studies, events and resources from across the Millers for Nutrition coalition.",
+  },
+  about: {
+    href: "/about",
+    label: "About",
+    description:
+      "Millers for Nutrition works with mills in 8 countries that fortify staple foods. Implemented by TechnoServe, funded by the Gates Foundation.",
+  },
+  join: {
+    href: "/join",
+    label: "Join M4N",
+    description:
+      "Apply to join Millers for Nutrition. Membership is free for mills in 8 countries and the application takes about 5 minutes.",
+  },
+  signIn: {
+    href: "/sign-in",
+    label: "Sign in",
+    description: "Sign in to your Millers for Nutrition dashboard.",
+  },
+  partnerWithUs: {
+    href: "/partner-with-us",
+    label: "Partner with us",
+    description:
+      "Strategic Fortification Partners bring premix, equipment, testing, finance or nutrition science to 900+ member mills in 8 countries.",
+  },
+  contact: {
+    href: "/contact",
+    label: "Contact",
+    description: "Contact the Millers for Nutrition team about membership, partnerships or press.",
+  },
+} satisfies Record<string, SitePage>;
 
 export const mainNav: SiteLink[] = [
   pages.impact,

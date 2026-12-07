@@ -1,11 +1,13 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
+import { pages } from "@/lib/site";
 import { ImpactMethod } from "@/components/impact/ImpactMethod";
 import { ImpactStory } from "@/components/impact/ImpactStory";
 import { Container } from "@/components/ui/Container";
 import { DisplayHeading, Kicker } from "@/components/ui/Typography";
 import { results } from "@/lib/results";
 
-export const metadata: Metadata = { title: "Impact" };
+export const metadata: Metadata = pageMetadata(pages.impact);
 
 export default function ImpactPage() {
   // "Impact · Last updated … · Source: …", showing only the parts that are filled in

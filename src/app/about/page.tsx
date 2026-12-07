@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
 import { WhereItWorks } from "@/components/about/WhereItWorks";
 import { ClosingBand } from "@/components/blocks/ClosingBand";
 import { NumberedCells } from "@/components/blocks/NumberedCells";
@@ -9,7 +10,7 @@ import { SectionHeading } from "@/components/ui/Typography";
 import { getMapGeometry } from "@/lib/map-geometry";
 import { pages } from "@/lib/site";
 
-export const metadata: Metadata = { title: "About" };
+export const metadata: Metadata = pageMetadata(pages.about);
 
 const roles = [
   {

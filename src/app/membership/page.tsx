@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
 import { ClosingBand } from "@/components/blocks/ClosingBand";
 import { JoinSteps } from "@/components/blocks/JoinSteps";
 import { NumberedCells } from "@/components/blocks/NumberedCells";
@@ -12,7 +13,7 @@ import { SectionHeading } from "@/components/ui/Typography";
 import { benefits } from "@/lib/membership";
 import { pages } from "@/lib/site";
 
-export const metadata: Metadata = { title: "Membership" };
+export const metadata: Metadata = pageMetadata(pages.membership);
 
 export default function MembershipPage() {
   return (

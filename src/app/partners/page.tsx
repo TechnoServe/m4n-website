@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
 import { WhoWorksWhere } from "@/components/partners/WhoWorksWhere";
 import { ButtonLink } from "@/components/ui/Button";
 import { Container } from "@/components/ui/Container";
@@ -8,7 +9,7 @@ import { getMapGeometry } from "@/lib/map-geometry";
 import { ecosystemTotal, strategicPartnerRoles, strategicPartners } from "@/lib/partners";
 import { pages } from "@/lib/site";
 
-export const metadata: Metadata = { title: "Partners" };
+export const metadata: Metadata = pageMetadata(pages.partners);
 
 export default function PartnersPage() {
   const geometry = getMapGeometry();

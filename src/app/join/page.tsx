@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
 import Link from "next/link";
 import { FieldGroupSet, FormFooter } from "@/components/forms/Fields";
 import { PreviewForm, SentSwitch } from "@/components/forms/PreviewForm";
@@ -10,7 +11,7 @@ import { joinNext, whoCanJoin } from "@/lib/content";
 import { joinGroups } from "@/lib/forms";
 import { external, pages } from "@/lib/site";
 
-export const metadata: Metadata = { title: "Join M4N" };
+export const metadata: Metadata = pageMetadata(pages.join);
 
 const asideHeading = "mb-4 border-b border-line pb-3 text-[15px] font-semibold text-brown-500";
 

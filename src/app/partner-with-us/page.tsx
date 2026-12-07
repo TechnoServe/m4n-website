@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
 import { FieldGrid, FormFooter } from "@/components/forms/Fields";
 import { PreviewForm, SentSwitch } from "@/components/forms/PreviewForm";
 import { FormIntro, SentMessage } from "@/components/forms/SentMessage";
@@ -10,7 +11,7 @@ import { partnerCommitments, partnerWhy } from "@/lib/content";
 import { partnerFields } from "@/lib/forms";
 import { emails, pages } from "@/lib/site";
 
-export const metadata: Metadata = { title: "Partner with us" };
+export const metadata: Metadata = pageMetadata(pages.partnerWithUs);
 
 export default function PartnerWithUsPage() {
   return (

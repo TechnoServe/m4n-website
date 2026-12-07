@@ -1,4 +1,6 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
+import { pages } from "@/lib/site";
 import { EventsCalendar, UpcomingEventCount } from "@/components/updates/EventsCalendar";
 import { NewsList } from "@/components/updates/NewsList";
 import { ResourceLibrary } from "@/components/updates/ResourceLibrary";
@@ -7,7 +9,7 @@ import { Section } from "@/components/ui/Section";
 import { DisplayHeading, Kicker } from "@/components/ui/Typography";
 import { articles, resources } from "@/lib/updates";
 
-export const metadata: Metadata = { title: "Updates" };
+export const metadata: Metadata = pageMetadata(pages.updates);
 
 const jumpLink =
   "flex items-baseline justify-between gap-3 py-5 text-brown no-underline border-line";
