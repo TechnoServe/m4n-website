@@ -1,9 +1,10 @@
 import type { Metadata } from "next";
 import { pageMetadata } from "@/lib/seo";
 import { FieldGrid, FormFooter } from "@/components/forms/Fields";
-import { PreviewForm, SentSwitch } from "@/components/forms/PreviewForm";
 import { FormIntro, SentMessage } from "@/components/forms/SentMessage";
-import { Button, ButtonLink, TextLink } from "@/components/ui/Button";
+import { SentSwitch, SubmitButton, SubmitForm } from "@/components/forms/SubmitForm";
+import { ButtonLink, TextLink } from "@/components/ui/Button";
+import { submitPartner } from "@/app/actions/forms";
 import { Container } from "@/components/ui/Container";
 import { Section } from "@/components/ui/Section";
 import { SectionHeading } from "@/components/ui/Typography";
@@ -96,17 +97,17 @@ export default function PartnerWithUsPage() {
             </div>
           </div>
 
-          <PreviewForm className="flex flex-col gap-[22px]">
+          <SubmitForm action={submitPartner} className="flex flex-col gap-[22px]">
             <FieldGrid fields={partnerFields} prefix="p" />
             <FormFooter>
-              <Button type="submit" size="lg" className="border-2 border-orange hover:border-brown">
+              <SubmitButton size="lg" className="border-2 border-orange hover:border-brown">
                 Send enquiry
-              </Button>
+              </SubmitButton>
               <p className="max-w-[34em] text-sm text-brown-500">
                 We use your details only to reply to this enquiry.
               </p>
             </FormFooter>
-          </PreviewForm>
+          </SubmitForm>
         </Container>
       </section>
     </SentSwitch>

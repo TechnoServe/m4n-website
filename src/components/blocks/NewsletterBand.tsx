@@ -1,19 +1,18 @@
 "use client";
 
-import { useState, type FormEvent } from "react";
-import { Button } from "@/components/ui/Button";
+import { useActionState } from "react";
+import { subscribeNewsletter } from "@/app/actions/forms";
+import { SpamTrap, SubmitButton } from "@/components/forms/SubmitForm";
 import { Section } from "@/components/ui/Section";
 import { Kicker } from "@/components/ui/Typography";
 
 // Newsletter sign-up shown on every page (in the root layout).
-// The form is not connected yet: workplan row 41 connects it to the newsletter service.
+// The email is checked on the server and handed to deliver() (src/lib/delivery.ts); the workplan
+// item "Connect public forms and content services" connects that to the newsletter service.
 export function NewsletterBand() {
-  const [subscribed, setSubscribed] = useState(false);
-
-  function onSubmit(e: FormEvent<HTMLFormElement>) {
-    e.preventDefault();
-    setSubscribed(true);
-  }
+  const [result, formAction] = useActionState(subscribeNewsletter, null);
+  const subscribed = result?.ok === true;
+  const problem = result && !result.ok ? (result.problems[0]?.message ?? result.message) : null;
 
   return (
     <Section
@@ -33,7 +32,8 @@ export function NewsletterBand() {
         </p>
       </div>
 
-      <form id="newsletter" onSubmit={onSubmit} className="flex flex-wrap items-stretch gap-3">
+      <form id="newsletter" action={formAction} className="flex flex-wrap items-stretch gap-3">
+        <SpamTrap />
         <label htmlFor="nl-email" className="sr-only">
           Email address
         </label>
@@ -43,11 +43,16 @@ export function NewsletterBand() {
           type="email"
           required
           placeholder="your@email.com"
+          aria-invalid={problem ? true : undefined}
+          aria-describedby={problem ? "nl-problem" : undefined}
           className="min-h-14 min-w-[220px] flex-1 rounded-control border-2 border-brown bg-white px-[18px] text-base text-brown"
         />
-        <Button type="submit" size="lg" className="border-2 border-orange hover:border-brown">
+        <SubmitButton size="lg" className="border-2 border-orange hover:border-brown">
           {subscribed ? "Thank you" : "Subscribe"}
-        </Button>
+        </SubmitButton>
+        <p role="status" id="nl-problem" className="w-full text-sm empty:hidden">
+          {problem}
+        </p>
       </form>
     </Section>
   );

@@ -1,4 +1,4 @@
-// Form questions for Join and Partner with us (layout only; sending is workplan row 41).
+// Form questions for Join and Partner with us (layout only; sending comes with the workplan item "Connect public forms and content services").
 // The join questions are the design's 12; the team keeps all current application questions,
 // so add the rest here when they are confirmed.
 
@@ -15,6 +15,19 @@ export type FormField = {
 };
 
 export type FieldGroup = { title: string; fields: FormField[] };
+
+// Required unless the field says otherwise: checkboxes and free text are optional by default.
+export function isRequired(field: FormField) {
+  return field.required ?? !(field.kind === "checks" || field.kind === "textarea");
+}
+
+// Name of a field in the submitted form, e.g. "j-email" (prefix "j" for Join, "p" for Partner).
+export function fieldName(prefix: string, field: FormField) {
+  return `${prefix}-${field.id}`;
+}
+
+// Hidden field that people never see; spam bots fill it in. Submissions with it filled are dropped.
+export const spamTrapName = "hp-website";
 
 export const programmeCountries = [
   "Bangladesh",

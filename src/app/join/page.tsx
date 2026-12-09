@@ -2,9 +2,10 @@ import type { Metadata } from "next";
 import { pageMetadata } from "@/lib/seo";
 import Link from "next/link";
 import { FieldGroupSet, FormFooter } from "@/components/forms/Fields";
-import { PreviewForm, SentSwitch } from "@/components/forms/PreviewForm";
 import { FormIntro, SentMessage } from "@/components/forms/SentMessage";
-import { Button, ButtonLink, TextLink } from "@/components/ui/Button";
+import { SentSwitch, SubmitButton, SubmitForm } from "@/components/forms/SubmitForm";
+import { ButtonLink, TextLink } from "@/components/ui/Button";
+import { submitJoin } from "@/app/actions/forms";
 import { Container } from "@/components/ui/Container";
 import { SiteLinkTo } from "@/components/ui/SiteLinkTo";
 import { joinNext, whoCanJoin } from "@/lib/content";
@@ -46,20 +47,20 @@ export default function JoinPage() {
 
       <section className="pt-16 pb-24">
         <Container className="grid items-start gap-x-20 gap-y-12 md:grid-cols-[minmax(0,2fr)_minmax(0,1fr)]">
-          <PreviewForm className="flex flex-col gap-14">
+          <SubmitForm action={submitJoin} className="flex flex-col gap-14">
             {joinGroups.map((g, i) => (
               <FieldGroupSet key={g.title} group={g} n={i + 1} prefix="j" />
             ))}
             <FormFooter>
-              <Button type="submit" size="lg" className="border-2 border-orange hover:border-brown">
+              <SubmitButton size="lg" className="border-2 border-orange hover:border-brown">
                 Send application
-              </Button>
+              </SubmitButton>
               <p className="max-w-[34em] text-sm text-brown-500">
                 We use your details only to contact you about membership. See the{" "}
                 <SiteLinkTo link={external.privacyPolicy} className="text-brown-500" />.
               </p>
             </FormFooter>
-          </PreviewForm>
+          </SubmitForm>
 
           <aside className="flex flex-col gap-8 md:sticky md:top-24">
             <div>

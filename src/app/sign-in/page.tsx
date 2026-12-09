@@ -12,7 +12,7 @@ import { external, pages } from "@/lib/site";
 
 export const metadata: Metadata = pageMetadata(pages.signIn);
 
-// Layout only: signing in to the dashboard is workplan row 42.
+// Layout only: signing in comes with the workplan item "Connect authentication and member routes".
 export default function SignInPage() {
   return (
     <section className="pt-16 pb-[120px]">

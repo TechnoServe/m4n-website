@@ -1,4 +1,4 @@
-// Single list of public views (workplan row 35, current design).
+// Single list of public views (workplan item "Build all proposed public pages and views", current design).
 // Header, footer and pages all read from here, so add or rename pages in one place.
 
 export type SiteLink = {
@@ -85,7 +85,7 @@ export const mainNav: SiteLink[] = [
 export const external = {
   knowledgeHub: { href: "#", label: "Knowledge Hub", pending: true },
   privacyPolicy: { href: "#", label: "privacy policy", pending: true },
-  forgotPassword: { href: "#", label: "Forgot password?", pending: true }, // row 42 (sign-in)
+  forgotPassword: { href: "#", label: "Forgot password?", pending: true }, // comes with sign-in ("Connect authentication and member routes")
   kmfi: { href: "https://kmfi-ke.org/", label: "KMFI Kenya", external: true },
   mfi: { href: "https://mfi-ng.org/", label: "MFI Nigeria", external: true },
   linkedin: {
