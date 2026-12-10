@@ -1,11 +1,15 @@
 // Shared page content. Replace text here; components read from this file.
 
+import { joinGroups } from "./forms";
+
+export const joinQuestionCount = joinGroups.reduce((n, g) => n + g.fields.length, 0);
+
 export const joinSteps = [
   {
     n: 1,
     time: "about 5 minutes",
     title: "Apply online",
-    text: "12 questions about your mill: contact details, location, size and the foods you make.",
+    text: `${joinQuestionCount} questions about your mill: contact details, location, size and the foods you make.`,
   },
   {
     n: 2,

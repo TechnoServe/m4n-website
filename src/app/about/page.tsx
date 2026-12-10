@@ -40,7 +40,7 @@ export default function AboutPage() {
         kicker="About · Implemented by TechnoServe · Funded by the Gates Foundation"
         title="A coalition of mills that put vitamins and minerals into everyday food"
         lead="Millers for Nutrition (M4N) works with mills in 8 countries that fortify flour, oil and rice. Mills join for free and get testing, technical help and recognition. In return, more of the food people buy every day meets the national fortification standard."
-        image="/images/boy-chapati.png"
+        image="/images/boy-chapati.jpg"
         imageAlt="A boy eating chapati made with fortified flour"
       />
 

@@ -22,7 +22,7 @@ export const articles: Article[] = [
     country: "Global",
     date: "Q3 2026",
     desc: "The coalition presented how private mills can carry fortification at scale.",
-    image: "/images/photo-hamburg.png",
+    image: "/images/photo-hamburg.jpg",
   },
   {
     type: "Case study",
@@ -30,7 +30,7 @@ export const articles: Article[] = [
     country: "India",
     date: "Q3 2026",
     desc: "How one mill became the first to sell fortified rice commercially.",
-    image: "/images/grain-hand.png",
+    image: "/images/grain-hand.jpg",
   },
   {
     type: "News",
@@ -38,7 +38,7 @@ export const articles: Article[] = [
     country: "Tanzania",
     date: "Q2 2026",
     desc: "How Tanzania's milling sector is moving faster on fortification compliance.",
-    image: "/images/mill-worker.png",
+    image: "/images/mill-worker.jpg",
   },
   {
     type: "News",
@@ -46,7 +46,7 @@ export const articles: Article[] = [
     country: "Bangladesh",
     date: "Q2 2026",
     desc: "Millers, regulators and partners align on next steps for rice fortification.",
-    image: "/images/photo-family.png",
+    image: "/images/photo-family.jpg",
   },
   {
     type: "Case study",
@@ -54,7 +54,7 @@ export const articles: Article[] = [
     country: "Tanzania",
     date: "Q2 2026",
     desc: "How training equipped sales teams and grew the customer base.",
-    image: "/images/video-thumb.png",
+    image: "/images/video-thumb.jpg",
   },
   {
     type: "News",
@@ -62,7 +62,7 @@ export const articles: Article[] = [
     country: "India",
     date: "Q2 2026",
     desc: "Three brands now sell fortified rice commercially in the state.",
-    image: "/images/cooking-oil.png",
+    image: "/images/cooking-oil.jpg",
   },
   {
     type: "News",
@@ -70,7 +70,7 @@ export const articles: Article[] = [
     country: "India",
     date: "Q2 2026",
     desc: "A fortified rice line enriched with nine micronutrients.",
-    image: "/images/boy-chapati.png",
+    image: "/images/boy-chapati.jpg",
   },
 ];
 

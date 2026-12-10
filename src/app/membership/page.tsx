@@ -22,7 +22,7 @@ export default function MembershipPage() {
         kicker="Membership · Free for mills in 8 countries"
         title="Testing, expert help and recognition for your mill. At no cost."
         lead="Join at the level that matches your mill today. Most mills qualify for Free Access straight away and move up as fortification quality improves."
-        image="/images/mill-worker-checking-flour.png"
+        image="/images/mill-worker-checking-flour.jpg"
         imageAlt="Mill worker checking flour"
         actions={
           <>

@@ -8,7 +8,7 @@ import { ButtonLink, TextLink } from "@/components/ui/Button";
 import { submitJoin } from "@/app/actions/forms";
 import { Container } from "@/components/ui/Container";
 import { SiteLinkTo } from "@/components/ui/SiteLinkTo";
-import { joinNext, whoCanJoin } from "@/lib/content";
+import { joinNext, joinQuestionCount, whoCanJoin } from "@/lib/content";
 import { joinGroups } from "@/lib/forms";
 import { external, pages } from "@/lib/site";
 
@@ -17,8 +17,6 @@ export const metadata: Metadata = pageMetadata(pages.join);
 const asideHeading = "mb-4 border-b border-line pb-3 text-[15px] font-semibold text-brown-500";
 
 export default function JoinPage() {
-  const questionCount = joinGroups.reduce((n, g) => n + g.fields.length, 0);
-
   return (
     <SentSwitch
       sent={
@@ -42,7 +40,7 @@ export default function JoinPage() {
       <FormIntro
         kicker="Join M4N · Free · About 5 minutes"
         title="Tell us about your mill"
-        text={`${questionCount} questions. No documents needed now. Your country team calls within 5 working days to confirm your mill, tell you which level you qualify for and plan the first visit.`}
+        text={`${joinQuestionCount} questions. No documents needed now. Your country team calls within 5 working days to confirm your mill, tell you which level you qualify for and plan the first visit.`}
       />
 
       <section className="pt-16 pb-24">

@@ -100,10 +100,11 @@ export const external = {
   },
 } satisfies Record<string, SiteLink>;
 
-// Email addresses shown on the site: confirm before launch (the design uses two domains).
+// Email addresses shown on the site. One shared M4N inbox for now (confirmed by Katie, Dec 2026);
+// give partnerships its own address here if the team creates one.
 export const emails = {
-  general: "contact@millersfornutrition.com",
-  partnerships: "partners@millersfornutrition.org",
+  general: "millersfornutrition@tns.org",
+  partnerships: "millersfornutrition@tns.org",
 };
 
 export const footerNav: { heading: string; links: SiteLink[] }[] = [

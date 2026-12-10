@@ -4,8 +4,8 @@ import { Kicker } from "@/components/ui/Typography";
 
 // Featured member: photo, quote, name and one result.
 const story = {
-  image: "/images/gaddafi-mohammed.png",
-  imageAlt: "Gaddafi Mohammed at Mombasa Maize Millers",
+  image: "/images/gaddafi-mohammed.jpg",
+  imageAlt: "Gaddafi Mohammed in the packing hall at Mombasa Maize Millers",
   meta: "Member since 2023 · Kenya · Maize flour",
   quote:
     "Buyers ask for proof. With M4N testing we can show them the numbers, and that has opened doors for us.",
@@ -26,7 +26,7 @@ export function MillerStory() {
               alt={story.imageAlt}
               fill
               sizes="(min-width: 768px) 640px, 100vw"
-              className="object-cover"
+              className="object-cover object-top"
             />
           </div>
           <div className="flex flex-col justify-between gap-8 border-line p-[clamp(28px,4vw,56px)] max-md:border-t md:border-l">

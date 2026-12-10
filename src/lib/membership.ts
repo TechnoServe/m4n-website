@@ -105,7 +105,7 @@ export const testimonials = [
     name: "Mary Mongela",
     role: "Quality Control Manager",
     company: "Moshono Millers",
-    image: "/images/worker-maize.png",
+    image: "/images/worker-maize.jpg",
   },
   {
     quote:
@@ -113,7 +113,7 @@ export const testimonials = [
     name: "Md Shahadat Hossain",
     role: "General Manager",
     company: "Ruposhi Rice and Pushti Mills",
-    image: "/images/miller-factory.png",
+    image: "/images/miller-factory.jpg",
   },
   {
     quote:
@@ -121,6 +121,6 @@ export const testimonials = [
     name: "Ruth Butende",
     role: "Operations Manager",
     company: "Buffalo Millers",
-    image: "/images/mill-worker.png",
+    image: "/images/mill-worker.jpg",
   },
 ];

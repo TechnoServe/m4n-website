@@ -33,7 +33,7 @@ export function VideoFeature() {
               className="group absolute inset-0 block h-full w-full"
             >
               <Image
-                src="/images/video-poster.png"
+                src="/images/video-poster.jpg"
                 alt=""
                 fill
                 sizes="(min-width: 768px) 66vw, 100vw"

@@ -1,6 +1,5 @@
 // Form questions for Join and Partner with us (layout only; sending comes with the workplan item "Connect public forms and content services").
-// The join questions are the design's 12; the team keeps all current application questions,
-// so add the rest here when they are confirmed.
+// The page texts count the join questions from joinGroups, so adding or removing one here is enough.
 
 export type FieldKind = "text" | "email" | "tel" | "select" | "checks" | "radio" | "textarea";
 
@@ -63,12 +62,6 @@ export const joinGroups: FieldGroup[] = [
         kind: "checks",
         options: ["Wheat flour", "Maize flour", "Edible oil", "Rice", "Fortified rice kernels (FRK)", "Sugar"],
         wide: true,
-      },
-      {
-        id: "volume",
-        label: "Annual production",
-        kind: "select",
-        options: ["Under 5,000 tonnes", "5,000 to 20,000 tonnes", "20,000 to 100,000 tonnes", "Over 100,000 tonnes"],
       },
       {
         id: "staff",
