@@ -4,8 +4,10 @@ import { foodColors, results, type Food } from "@/lib/results";
 const FOODS: Food[] = ["flour", "oil", "rice", "sugar"];
 
 // Layout of the SVG (viewBox units; it scales to its container).
-// Phones get a narrower viewBox so labels stay readable instead of shrinking with the chart.
+// Narrower columns get a narrower viewBox so labels stay readable instead of shrinking with the chart:
+// phones (single column) and tablets (chart beside the story, 768–1023px).
 const WIDE = 560;
+const MID = 420;
 const NARROW = 320;
 const ROW_H = 34;
 const PAD_L = 96;
@@ -77,7 +79,8 @@ export function ImpactChart({ mode, food, title }: Props) {
   const rows = buildRows(mode, food);
   return (
     <>
-      <Bars rows={rows} mode={mode} title={title} W={WIDE} className="max-sm:hidden" />
+      <Bars rows={rows} mode={mode} title={title} W={WIDE} className="max-sm:hidden md:max-lg:hidden" />
+      <Bars rows={rows} mode={mode} title={title} W={MID} className="max-md:hidden lg:hidden" />
       <Bars rows={rows} mode={mode} title={title} W={NARROW} className="sm:hidden" />
     </>
   );

@@ -113,7 +113,8 @@ export function EventsCalendar() {
         </div>
       </div>
 
-      <div className="grid items-start gap-10 md:grid-cols-[minmax(0,1.6fr)_minmax(0,1fr)]">
+      {/* Side by side from 1024px; below that the calendar takes the full width so event names stay readable. */}
+      <div className="grid items-start gap-10 lg:grid-cols-[minmax(0,1.6fr)_minmax(0,1fr)]">
         {/* The list beside the calendar carries the same events for screen readers. */}
         <div className="border border-brown-400" aria-hidden="true">
           <div className="grid grid-cols-7 border-b border-brown-400">

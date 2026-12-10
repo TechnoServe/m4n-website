@@ -1,6 +1,6 @@
 // Impact page content. Chapter figures come from the design; replace with
-// sourced data together with results.ts. Leave `text` empty until the wording
-// (workplan row 32) is ready; empty text is not shown.
+// sourced data together with results.ts. Leave `text` empty until the approved
+// wording is ready (workplan item "Add approved content"); empty text is not shown.
 
 export type ChartMode = "reach" | "mills" | "quality";
 

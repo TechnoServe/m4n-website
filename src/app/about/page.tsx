@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
 import { WhereItWorks } from "@/components/about/WhereItWorks";
 import { ClosingBand } from "@/components/blocks/ClosingBand";
 import { NumberedCells } from "@/components/blocks/NumberedCells";
@@ -9,7 +10,7 @@ import { SectionHeading } from "@/components/ui/Typography";
 import { getMapGeometry } from "@/lib/map-geometry";
 import { pages } from "@/lib/site";
 
-export const metadata: Metadata = { title: "About" };
+export const metadata: Metadata = pageMetadata(pages.about);
 
 const roles = [
   {
@@ -39,11 +40,11 @@ export default function AboutPage() {
         kicker="About · Implemented by TechnoServe · Funded by the Gates Foundation"
         title="A coalition of mills that put vitamins and minerals into everyday food"
         lead="Millers for Nutrition (M4N) works with mills in 8 countries that fortify flour, oil and rice. Mills join for free and get testing, technical help and recognition. In return, more of the food people buy every day meets the national fortification standard."
-        image="/images/boy-chapati.png"
+        image="/images/boy-chapati.jpg"
         imageAlt="A boy eating chapati made with fortified flour"
       />
 
-      <Section spacing="md" containerClassName="grid items-start gap-x-16 gap-y-8 md:grid-cols-2">
+      <Section spacing="md" reveal containerClassName="grid items-start gap-x-16 gap-y-8 md:grid-cols-2">
         <SectionHeading className="text-pretty">Why fortification, and why mills</SectionHeading>
         <div className="flex flex-col gap-[18px] text-[17px]">
           <p>
@@ -64,12 +65,12 @@ export default function AboutPage() {
         </div>
       </Section>
 
-      <Section dark spacing="md">
+      <Section dark spacing="md" reveal>
         <SectionHeading className="mb-8 text-white">How the coalition works</SectionHeading>
         <NumberedCells items={roles} dark />
       </Section>
 
-      <Section spacing="md">
+      <Section spacing="md" reveal>
         <div className="mb-8 grid items-end gap-x-12 gap-y-6 md:grid-cols-2">
           <SectionHeading>Where it works</SectionHeading>
           <p className="max-w-[34em] leading-[1.55]">
@@ -83,6 +84,7 @@ export default function AboutPage() {
       <Section
         spacing="md"
         ruleTop
+        reveal
         containerClassName="grid items-end gap-x-16 gap-y-8 md:grid-cols-[1.3fr_1fr]"
       >
         <h2 className="text-[clamp(34px,5vw,68px)] leading-[.98] font-bold tracking-[-2.5px] text-pretty text-black">

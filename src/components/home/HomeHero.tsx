@@ -33,7 +33,7 @@ export function HomeHero() {
 
         <div className="relative min-h-[420px] border-line max-md:border-t md:border-l">
           <Image
-            src="/images/mill-worker.png"
+            src="/images/mill-worker.jpg"
             alt="A miller checking fortified flour on the production line"
             fill
             priority

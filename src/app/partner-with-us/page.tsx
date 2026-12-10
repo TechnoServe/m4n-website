@@ -1,8 +1,10 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
 import { FieldGrid, FormFooter } from "@/components/forms/Fields";
-import { PreviewForm, SentSwitch } from "@/components/forms/PreviewForm";
 import { FormIntro, SentMessage } from "@/components/forms/SentMessage";
-import { Button, ButtonLink, TextLink } from "@/components/ui/Button";
+import { SentSwitch, SubmitButton, SubmitForm } from "@/components/forms/SubmitForm";
+import { ButtonLink, TextLink } from "@/components/ui/Button";
+import { submitPartner } from "@/app/actions/forms";
 import { Container } from "@/components/ui/Container";
 import { Section } from "@/components/ui/Section";
 import { SectionHeading } from "@/components/ui/Typography";
@@ -10,7 +12,7 @@ import { partnerCommitments, partnerWhy } from "@/lib/content";
 import { partnerFields } from "@/lib/forms";
 import { emails, pages } from "@/lib/site";
 
-export const metadata: Metadata = { title: "Partner with us" };
+export const metadata: Metadata = pageMetadata(pages.partnerWithUs);
 
 export default function PartnerWithUsPage() {
   return (
@@ -37,7 +39,7 @@ export default function PartnerWithUsPage() {
         text="Strategic Fortification Partners bring premix, equipment, testing, finance or nutrition science to member mills. In return they reach qualified buyers through country teams who already know each mill."
       />
 
-      <Section spacing="md">
+      <Section spacing="md" reveal>
         <SectionHeading className="mb-8">Why companies partner with M4N</SectionHeading>
         <ol className="border-t border-line">
           {partnerWhy.map((w, i) => (
@@ -55,7 +57,7 @@ export default function PartnerWithUsPage() {
         </ol>
       </Section>
 
-      <Section dark spacing="md" containerClassName="grid items-start gap-x-16 gap-y-8 md:grid-cols-2">
+      <Section dark spacing="md" reveal containerClassName="grid items-start gap-x-16 gap-y-8 md:grid-cols-2">
         <div>
           <SectionHeading className="mb-4 text-white">
             What a Strategic Fortification Partner commits
@@ -95,17 +97,17 @@ export default function PartnerWithUsPage() {
             </div>
           </div>
 
-          <PreviewForm className="flex flex-col gap-[22px]">
+          <SubmitForm action={submitPartner} className="flex flex-col gap-[22px]">
             <FieldGrid fields={partnerFields} prefix="p" />
             <FormFooter>
-              <Button type="submit" size="lg" className="border-2 border-orange hover:border-brown">
+              <SubmitButton size="lg" className="border-2 border-orange hover:border-brown">
                 Send enquiry
-              </Button>
+              </SubmitButton>
               <p className="max-w-[34em] text-sm text-brown-500">
                 We use your details only to reply to this enquiry.
               </p>
             </FormFooter>
-          </PreviewForm>
+          </SubmitForm>
         </Container>
       </section>
     </SentSwitch>

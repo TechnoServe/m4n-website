@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
 import { WhoWorksWhere } from "@/components/partners/WhoWorksWhere";
 import { ButtonLink } from "@/components/ui/Button";
 import { Container } from "@/components/ui/Container";
@@ -8,7 +9,7 @@ import { getMapGeometry } from "@/lib/map-geometry";
 import { ecosystemTotal, strategicPartnerRoles, strategicPartners } from "@/lib/partners";
 import { pages } from "@/lib/site";
 
-export const metadata: Metadata = { title: "Partners" };
+export const metadata: Metadata = pageMetadata(pages.partners);
 
 export default function PartnersPage() {
   const geometry = getMapGeometry();
@@ -28,7 +29,7 @@ export default function PartnersPage() {
         </Container>
       </section>
 
-      <Section spacing="md">
+      <Section spacing="md" reveal>
         <div className="mb-8 grid items-end gap-x-12 gap-y-6 md:grid-cols-2">
           <SectionHeading>Strategic Fortification Partners</SectionHeading>
           <p className="max-w-[34em] leading-[1.55]">
@@ -67,7 +68,7 @@ export default function PartnersPage() {
         <WhoWorksWhere geometry={geometry} />
       </Section>
 
-      <Section spacing="md" containerClassName="grid items-end gap-8 md:grid-cols-[1.3fr_1fr]">
+      <Section spacing="md" reveal containerClassName="grid items-end gap-8 md:grid-cols-[1.3fr_1fr]">
         <h2 className="text-[clamp(34px,5vw,68px)] leading-[.98] font-bold tracking-[-2.5px] text-pretty text-black">
           Work with the coalition in any of the 8 countries.
         </h2>

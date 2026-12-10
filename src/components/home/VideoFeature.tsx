@@ -14,7 +14,7 @@ export function VideoFeature() {
   const [playing, setPlaying] = useState(false);
 
   return (
-    <section className="pt-24">
+    <section className="pt-24" data-reveal="">
       <Container className="grid items-end gap-x-12 gap-y-8 md:grid-cols-[2fr_1fr]">
         <div className="relative aspect-video overflow-hidden border border-line bg-brown">
           {playing ? (
@@ -33,7 +33,7 @@ export function VideoFeature() {
               className="group absolute inset-0 block h-full w-full"
             >
               <Image
-                src="/images/video-poster.png"
+                src="/images/video-poster.jpg"
                 alt=""
                 fill
                 sizes="(min-width: 768px) 66vw, 100vw"

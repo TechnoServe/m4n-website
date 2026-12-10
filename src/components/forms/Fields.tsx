@@ -1,7 +1,7 @@
-import type { FieldGroup, FormField } from "@/lib/forms";
+import { fieldName, isRequired, type FieldGroup, type FormField } from "@/lib/forms";
 
 export const inputClass =
-  "min-h-[52px] w-full rounded-control border-2 border-stone bg-white px-4 text-base text-brown focus:border-brown focus-visible:outline-none";
+  "min-h-[52px] w-full scroll-mt-24 rounded-control border-2 border-stone bg-white px-4 text-base text-brown focus:border-brown focus-visible:outline-none";
 
 const labelClass = "mb-2 block text-[15px] font-semibold text-brown";
 const choiceClass =
@@ -9,14 +9,14 @@ const choiceClass =
 const tickClass = "m-0 size-[18px] accent-brown";
 
 function Field({ field, prefix }: { field: FormField; prefix: string }) {
-  const id = `${prefix}-${field.id}`;
-  const required = field.required ?? !(field.kind === "checks" || field.kind === "textarea");
+  const id = fieldName(prefix, field);
+  const required = isRequired(field);
   const wrap = field.wide ? "col-span-full" : "";
 
   if (field.kind === "checks" || field.kind === "radio") {
     const type = field.kind === "checks" ? "checkbox" : "radio";
     return (
-      <fieldset className={`m-0 min-w-0 border-0 p-0 ${wrap}`}>
+      <fieldset id={id} className={`m-0 min-w-0 scroll-mt-24 border-0 p-0 ${wrap}`}>
         <legend className={labelClass}>{field.label}</legend>
         <div className="flex flex-wrap gap-2.5">
           {field.options?.map((o) => (

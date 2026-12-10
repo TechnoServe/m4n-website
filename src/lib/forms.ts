@@ -1,6 +1,5 @@
-// Form questions for Join and Partner with us (layout only; sending is workplan row 41).
-// The join questions are the design's 12; the team keeps all current application questions,
-// so add the rest here when they are confirmed.
+// Form questions for Join and Partner with us (layout only; sending comes with the workplan item "Connect public forms and content services").
+// The page texts count the join questions from joinGroups, so adding or removing one here is enough.
 
 export type FieldKind = "text" | "email" | "tel" | "select" | "checks" | "radio" | "textarea";
 
@@ -15,6 +14,19 @@ export type FormField = {
 };
 
 export type FieldGroup = { title: string; fields: FormField[] };
+
+// Required unless the field says otherwise: checkboxes and free text are optional by default.
+export function isRequired(field: FormField) {
+  return field.required ?? !(field.kind === "checks" || field.kind === "textarea");
+}
+
+// Name of a field in the submitted form, e.g. "j-email" (prefix "j" for Join, "p" for Partner).
+export function fieldName(prefix: string, field: FormField) {
+  return `${prefix}-${field.id}`;
+}
+
+// Hidden field that people never see; spam bots fill it in. Submissions with it filled are dropped.
+export const spamTrapName = "hp-website";
 
 export const programmeCountries = [
   "Bangladesh",
@@ -50,12 +62,6 @@ export const joinGroups: FieldGroup[] = [
         kind: "checks",
         options: ["Wheat flour", "Maize flour", "Edible oil", "Rice", "Fortified rice kernels (FRK)", "Sugar"],
         wide: true,
-      },
-      {
-        id: "volume",
-        label: "Annual production",
-        kind: "select",
-        options: ["Under 5,000 tonnes", "5,000 to 20,000 tonnes", "20,000 to 100,000 tonnes", "Over 100,000 tonnes"],
       },
       {
         id: "staff",

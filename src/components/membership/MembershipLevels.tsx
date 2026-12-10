@@ -18,7 +18,7 @@ function Bullets({ items, color }: { items: string[]; color: string }) {
 // Dark band: the four membership levels as a ladder.
 export function MembershipLevels() {
   return (
-    <Section id="levels" dark spacing="md" className="scroll-mt-20">
+    <Section id="levels" dark spacing="md" className="scroll-mt-20" reveal>
       <div className="mb-10 grid items-end gap-x-12 gap-y-6 md:grid-cols-2">
         <SectionHeading className="text-white">
           Four levels. Every mill starts at the first.

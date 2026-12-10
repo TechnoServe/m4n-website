@@ -1,11 +1,15 @@
 // Shared page content. Replace text here; components read from this file.
 
+import { joinGroups } from "./forms";
+
+export const joinQuestionCount = joinGroups.reduce((n, g) => n + g.fields.length, 0);
+
 export const joinSteps = [
   {
     n: 1,
     time: "about 5 minutes",
     title: "Apply online",
-    text: "12 questions about your mill: contact details, location, size and the foods you make.",
+    text: `${joinQuestionCount} questions about your mill: contact details, location, size and the foods you make.`,
   },
   {
     n: 2,
@@ -79,3 +83,10 @@ export const partnerCommitments = [
   "Participation in the Strategic Fortification Partner collective calls",
   "Fair commercial terms for member mills, including small and medium-sized ones",
 ];
+
+// Page shown for an address that does not exist (src/app/not-found.tsx).
+export const notFoundText = {
+  kicker: "Page not found",
+  title: "This page does not exist",
+  text: "The address may be mistyped, or the page may have moved when the Millers for Nutrition website was rebuilt.",
+};

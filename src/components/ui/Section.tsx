@@ -13,6 +13,7 @@ type Props = ComponentProps<"section"> & {
   ruleTop?: boolean; // thin rule above the section
   dark?: boolean; // brown background, white text
   containerClassName?: string;
+  reveal?: boolean; // fade in on scroll (see RevealOnScroll)
 };
 
 // A full-width page section with the standard width and vertical rhythm.
@@ -22,13 +23,18 @@ export function Section({
   dark = false,
   className = "",
   containerClassName = "",
+  reveal = false,
   children,
   ...props
 }: Props) {
   const tone = dark ? "bg-brown text-white" : "";
   const rule = ruleTop ? (dark ? "border-t border-brown-400" : "border-t border-line") : "";
   return (
-    <section className={`${spacing[size]} ${tone} ${rule} ${className}`} {...props}>
+    <section
+      className={`${spacing[size]} ${tone} ${rule} ${className}`}
+      data-reveal={reveal ? "" : undefined}
+      {...props}
+    >
       <Container className={containerClassName}>{children}</Container>
     </section>
   );

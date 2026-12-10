@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
 import Link from "next/link";
 import { inputClass } from "@/components/forms/Fields";
 import { PreviewForm } from "@/components/forms/PreviewForm";
@@ -9,9 +10,9 @@ import { Kicker } from "@/components/ui/Typography";
 import { dashboardRoles } from "@/lib/content";
 import { external, pages } from "@/lib/site";
 
-export const metadata: Metadata = { title: "Sign in" };
+export const metadata: Metadata = pageMetadata(pages.signIn);
 
-// Layout only: signing in to the dashboard is workplan row 42.
+// Layout only: signing in comes with the workplan item "Connect authentication and member routes".
 export default function SignInPage() {
   return (
     <section className="pt-16 pb-[120px]">
